@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monastery360 – A0 Research Poster</title>
+  <link href="https://fonts.googleapis.com/css2?family=Times+New+Roman:ital,wght@0,400;0,700;1,400&family=Georgia&family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* === A0 POSTER: 841mm × 1189mm at 96dpi ≈ 3179px × 4494px === */
+    @page {
+      size: A0 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 841mm;
+      height: 1189mm;
+      background: #e8e4d8;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 13pt;
+      color: #111;
+      overflow: hidden;
+    }
+
+    /* ───── HEADER ───── */
+    .header {
+      background: linear-gradient(135deg, #1a3a5c 0%, #2e6198 60%, #1a3a5c 100%);
+      color: #fff;
+      text-align: center;
+      padding: 14mm 20mm 10mm;
+      position: relative;
+      border-bottom: 4mm solid #c9a227;
+    }
+
+    .header .logos {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6mm;
+    }
+
+    .logo-placeholder {
+      width: 35mm;
+      height: 35mm;
+      border-radius: 50%;
+      background: radial-gradient(circle, #c9a227 0%, #8B0000 60%, #4a0000 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9pt;
+      color: #fff;
+      font-weight: bold;
+      text-align: center;
+      border: 2px solid #c9a227;
+    }
+
+    .header-center {
+      flex: 1;
+      padding: 0 10mm;
+    }
+
+    .header h1 {
+      font-size: 28pt;
+      font-weight: bold;
+      font-family: 'Times New Roman', Times, serif;
+      letter-spacing: 0.5px;
+      line-height: 1.25;
+      margin-bottom: 3mm;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+
+    .header .subtitle {
+      font-size: 14pt;
+      color: #f0e0a0;
+      margin-bottom: 2mm;
+      font-style: italic;
+    }
+
+    .header .meta {
+      font-size: 12pt;
+      color: #ddd;
+      line-height: 1.6;
+    }
+
+    .header .meta strong {
+      color: #f0e0a0;
+    }
+
+    /* ───── BODY AREA ───── */
+    .poster-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 8mm 8mm 8mm 8mm;
+      height: calc(1189mm - 80mm);
+      column-gap: 6mm;
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 5mm;
+    }
+
+    /* ───── SECTION CARDS ───── */
+    .section {
+      background: #f5f0e5;
+      border: 1.5px solid #b8a88a;
+      border-radius: 2mm;
+      overflow: hidden;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.18);
+    }
+
+    .section-header {
+      background: linear-gradient(90deg, #1a3a5c 0%, #2e6198 70%, #1a3a5c 100%);
+      color: #fff;
+      padding: 3mm 6mm;
+      display: flex;
+      align-items: center;
+      position: relative;
+      clip-path: polygon(0 0, 96% 0, 100% 50%, 96% 100%, 0 100%);
+    }
+
+    .section-header h2 {
+      font-size: 15pt;
+      font-weight: bold;
+      font-family: 'Times New Roman', serif;
+      letter-spacing: 0.5px;
+    }
+
+    .section-header .icon {
+      font-size: 14pt;
+      margin-right: 3mm;
+    }
+
+    .section-body {
+      padding: 4mm 5mm;
+      font-size: 10.5pt;
+      line-height: 1.55;
+      color: #1a1a1a;
+    }
+
+    .section-body p {
+      margin-bottom: 2mm;
+    }
+
+    .section-body ul {
+      padding-left: 5mm;
+      margin: 1mm 0;
+    }
+
+    .section-body ul li {
+      margin-bottom: 1.5mm;
+      list-style: disc;
+    }
+
+    .section-body strong {
+      color: #1a3a5c;
+    }
+
+    /* ───── WORKFLOW DIAGRAM ───── */
+    .workflow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2mm;
+      justify-content: center;
+      margin: 3mm 0;
+    }
+
+    .wf-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5mm;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .wf-box {
+      background: linear-gradient(135deg, #2e6198, #1a3a5c);
+      color: #fff;
+      border-radius: 2mm;
+      padding: 2.5mm 4mm;
+      font-size: 9pt;
+      text-align: center;
+      min-width: 33mm;
+      max-width: 38mm;
+      line-height: 1.3;
+      box-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+      border: 1px solid #c9a227;
+    }
+
+    .wf-arr {
+      color: #1a3a5c;
+      font-size: 14pt;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    /* ───── SYSTEM ARCHITECTURE ───── */
+    .arch-diagram {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2mm;
+      margin: 3mm 0;
+    }
+
+    .arch-row {
+      display: flex;
+      gap: 2mm;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .arch-box {
+      border: 2px solid #1a3a5c;
+      border-radius: 2mm;
+      padding: 2mm 4mm;
+      font-size: 9pt;
+      text-align: center;
+      background: #fff;
+      color: #1a3a5c;
+      font-weight: bold;
+      min-width: 28mm;
+      box-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .arch-box.frontend { background: #d0e8ff; border-color: #2e6198; }
+    .arch-box.backend  { background: #ffe8c0; border-color: #c9a227; }
+    .arch-box.db       { background: #d0f0d0; border-color: #2a7a2a; }
+    .arch-box.module   { background: #f0d8f8; border-color: #7a2a7a; font-size: 8pt; min-width: 24mm; }
+    .arch-box.user     { background: #1a3a5c; color: #fff; border-color: #c9a227; }
+
+    .arch-arr { color: #555; font-size: 12pt; }
+
+    /* ───── TECH STACK BADGES ───── */
+    .tech-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2mm;
+      margin-top: 2mm;
+    }
+
+    .tech-badge {
+      background: linear-gradient(135deg, #1a3a5c, #2e6198);
+      color: #f0e0a0;
+      border-radius: 2mm;
+      padding: 1.5mm 3.5mm;
+      font-size: 9pt;
+      font-weight: bold;
+      border: 1px solid #c9a227;
+    }
+
+    /* ───── ARCHIVE TABLE ───── */
+    .archive-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5pt;
+      margin-top: 2mm;
+    }
+
+    .archive-table th {
+      background: #1a3a5c;
+      color: #f0e0a0;
+      padding: 2mm 3mm;
+      text-align: left;
+      border: 1px solid #b8a88a;
+    }
+
+    .archive-table td {
+      padding: 2mm 3mm;
+      border: 1px solid #b8a88a;
+      background: #fffef8;
+      vertical-align: top;
+    }
+
+    .archive-table tr:nth-child(even) td {
+      background: #f0ece0;
+    }
+
+    /* ───── RESULTS BOX ───── */
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5mm;
+      margin-top: 2mm;
+    }
+
+    .result-card {
+      background: linear-gradient(135deg, #1a3a5c 0%, #2e6198 100%);
+      color: #fff;
+      border-radius: 2mm;
+      padding: 3mm 4mm;
+      text-align: center;
+      border: 1px solid #c9a227;
+    }
+
+    .result-card .num {
+      font-size: 20pt;
+      font-weight: bold;
+      color: #f0e0a0;
+      display: block;
+    }
+
+    .result-card .label {
+      font-size: 8.5pt;
+      color: #cde;
+    }
+
+    /* ───── FOOTER ───── */
+    .footer {
+      background: linear-gradient(90deg, #1a3a5c, #2e6198, #1a3a5c);
+      color: #f0e0a0;
+      text-align: center;
+      padding: 3mm 10mm;
+      font-size: 9.5pt;
+      border-top: 3mm solid #c9a227;
+      position: fixed;
+      bottom: 0;
+      width: 841mm;
+    }
+
+    /* ───── SCREENSHOT MOCKUPS ───── */
+    .screen-row {
+      display: flex;
+      gap: 2.5mm;
+      margin: 2mm 0;
+    }
+
+    .screen-mock {
+      flex: 1;
+      border: 2px solid #1a3a5c;
+      border-radius: 2mm;
+      overflow: hidden;
+      background: #1a1a2e;
+      min-height: 28mm;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen-bar {
+      background: #1a3a5c;
+      color: #f0e0a0;
+      font-size: 7.5pt;
+      padding: 1mm 2mm;
+      font-weight: bold;
+    }
+
+    .screen-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2mm;
+      font-size: 8pt;
+      color: #aaa;
+      background: linear-gradient(135deg, #1a2a3a 0%, #2a3a5a 50%, #1a2a3a 100%);
+      text-align: center;
+    }
+
+    .screen-content span {
+      color: #f0e0a0;
+      font-size: 7.5pt;
+    }
+
+    /* ───── DIVIDER ───── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #b8a88a, transparent);
+      margin: 2mm 0;
+    }
+
+    /* ───── LIMITATIONS ───── */
+    .limit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 2mm;
+      margin-bottom: 2mm;
+    }
+
+    .limit-bullet {
+      background: #8B0000;
+      color: #fff;
+      border-radius: 50%;
+      width: 4mm;
+      height: 4mm;
+      min-width: 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7pt;
+      margin-top: 1mm;
+    }
+
+    @media print {
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .footer { position: fixed; bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <div class="header">
+    <div class="logos">
+      <div class="logo-placeholder">🕌<br/>YOUR<br/>INSTITUTE</div>
+      <div class="header-center">
+        <div class="subtitle">Department of Computer Science &amp; Engineering | Academic Year 2025–2026</div>
+        <h1>Monastery360: An Immersive Digital Heritage Platform<br/>for Preserving Sikkim's Sacred Monasteries</h1>
+        <div class="meta">
+          <strong>Author:</strong> [Your Name] &nbsp;|&nbsp; <strong>Guide:</strong> [Supervisor Name] &nbsp;|&nbsp; <strong>Institution:</strong> [College Name]
+        </div>
+      </div>
+      <div class="logo-placeholder">🎓<br/>DEPT.<br/>CS&amp;E</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ BODY ═══════════════ -->
+  <div class="poster-body">
+
+    <!-- ══════ LEFT COLUMN ══════ -->
+    <div class="col">
+
+      <!-- 1. OBJECTIVES -->
+      <div class="section">
+        <div class="section-header">
+          <span class="icon">🎯</span>
+          <h2>Objectives &amp; Significance</h2>
+        </div>
+        <div class="section-body">
+          <p>Sikkim is home to over <strong>200+ ancient Buddhist monasteries</strong> spanning four districts — East, West, North, and South — representing centuries of Himalayan spiritual heritage. Despite their cultural importance, many of these sacred sites face <strong>rapid erosion, limited digital documentation</strong>, and restricted access for remote visitors and researchers.</p>
+          <div class="divider"></div>
+          <ul>
+            <li>Provide <strong>immersive 360° VR tours</strong> of monasteries using WebVR (A-Frame)</li>
+            <li>Build an <strong>AR Heritage Lens</strong> for scanning and identifying artifacts on-site</li>
+            <li>Create a <strong>Digital Archive</strong> of 6 artifact categories (Thangkas, Sculptures, Manuscripts, Ritual Objects, Textiles, Architectural Elements)</li>
+            <li>Develop an <strong>Interactive Map</strong> covering 200+ monasteries across Sikkim</li>
+            <li>Integrate <strong>Travel Planning</strong> (hotels, restaurants, transport, packages)</li>
+            <li>Provide <strong>Offline-First Access</strong> via IndexedDB for remote Himalayan areas</li>
+            <li>Build a <strong>Community Forum</strong> and Cultural Calendar for events &amp; festivals</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2. WORKFLOW -->
+      <div class="section">
+        <div class="section-header">
+          <span class="icon">🔄</span>
+          <h2>System Workflow</h2>
+        </div>
+        <div class="section-body">
+          <div class="workflow">
+            <div class="wf-row">
+              <div class="wf-box">User Visits Monastery360 Platform</div>
+              <div class="wf-arr">→</div>
+              <div class="wf-box">Browse 200+ Monasteries (Gallery / Map)</div>
+              <div class="wf-arr">→</div>
+              <div class="wf-box">Select Monastery of Interest</div>
+            </div>
+            <div class="wf-row" style="margin-top:2mm;">
+              <div class="wf-arr" style="transform:rotate(90deg); margin-right: 60mm;">↓</div>
+            </div>
+            <div class="wf-row">
+              <div class="wf-box">360° VR Tour<br/>(A-Frame WebVR)</div>
+              <div class="wf-arr">←</div>
+              <div class="wf-box">Heritage Lens AR<br/>(Scan Artifacts)</div>
+              <div class="wf-arr">←</div>
+              <div class="wf-box">Digital Archive<br/>Explore Items</div>
+            </div>
+            <div class="wf-row" style="margin-top:2mm;">
+              <div class="wf-arr" style="transform:rotate(90deg); margin-right: 60mm;">↓</div>
+            </div>
+            <div class="wf-row">
+              <div class="wf-box">Plan &amp; Book Visit<br/>(Hotels / Transport)</div>
+              <div class="wf-arr">→</div>
+              <div class="wf-box">Save to Favourites<br/>+ Share Link</div>
+              <div class="wf-arr">→</div>
+              <div class="wf-box">Community Forum<br/>+ Cultural Calendar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. METHODOLOGY -->
+      <div class="section">
+        <div class="section-header">
+          <span class="icon">🔬</span>
+          <h2>Methodology</h2>
+        </div>
+        <div class="section-body">
+          <p><strong>Research &amp; Data Collection:</strong></p>
+          <ul>
+            <li>Field research and literature review of Sikkim's monastic heritage covering <strong>4 districts</strong> (East, West, North, South)</li>
+            <li>Cataloged monasteries by <strong>Buddhist lineage</strong>: Nyingma, Kagyu, Sakya, Gelug, and Bon</li>
+            <li>Mapped GPS coordinates for 200+ monastery locations using district centroid data</li>
+          </ul>
+          <div class="divider"></div>
+          <p><strong>System Development:</strong></p>
+          <ul>
+            <li>Frontend built with <strong>Next.js + React</strong> and Tailwind CSS</li>
+            <li>Backend as <strong>GraphQL API (Apollo Server)</strong> with MongoDB database</li>
+            <li>360° immersive views implemented using <strong>A-Frame WebVR</strong> library</li>
+            <li>AR scanning simulation via <strong>Heritage Lens</strong> component with scan-line animation</li>
+            <li>Offline caching of monastery data via <strong>IndexedDB</strong> for connectivity-challenged regions</li>
+            <li>Real-time connectivity detection with automatic fallback to cached content</li>
+          </ul>
+          <div class="divider"></div>
+          <p><strong>UI / UX Design:</strong></p>
+          <ul>
+            <li>Responsive mobile-first design; dark-mode VR &amp; AR interfaces</li>
+            <li>Shareable monastery links via URL query params (<code>?monastery=id&amp;view=vr</code>)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4. TECH STACK -->
+      <div class="section">
+        <div class="section-header">
+          <span class="icon">🛠️</span>
+          <h2>Technology Stack</h2>
+        </div>
+        <div class="section-body">
+          <div class="tech-grid">
+            <span class="tech-badge">⚛️ Next.js + React</span>
+            <span class="tech-badge">🔗 GraphQL / Apollo</span>
+            <span class="tech-badge">🍃 MongoDB</span>
+            <span class="tech-badge">🥽 A-Frame WebVR</span>
+            <span class="tech-badge">🗺️ Leaflet.js</span>
+            <span class="tech-badge">🌐 Node.js</span>
+            <span class="tech-badge">💾 IndexedDB</span>
+            <span class="tech-badge">🎨 Tailwind CSS</span>
+            <span class="tech-badge">🔤 Font Awesome 6</span>
+            <span class="tech-badge">📡 REST + GraphQL API</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══════ RIGHT COLUMN ══════ -->
+    <div class="col">
+
+      <!-- 5. UI SCREENSHOTS -->
+      <div class="section">
+        <div class="section-header">
+          <span class="icon">🖥️</span>
+          <h2>Application Screenshots</h2>
+        </div>
+        <div class="section-body">
+          <div class="screen-row">
+            <div class="screen-mock">
+              <div class="screen-bar">🏠 Hero Page</div>
+              <div class="screen-content"><span>Discover Sikkim's Spiritual Heritage<br/>Explore 200+ Monasteries in 360°</span></div>
+            </div>
+            <div class="screen-mock">
+              <div class="screen-bar">🖼️ Monastery Gallery</div>
+              <div class="screen-content"><span>Grid of monastery cards with<br/>360° VR | Heritage Lens | Plan Visit</span></div>
+            </div>
+          </div>
+          <div class="screen-row">
+            <div class="screen-mock">
+              <div class="screen-bar">🥽 360° VR Modal</div>
+              <div class="screen-content"><span>A-Frame panoramic scene<br/>Drag to look around • Full-screen</span></div>
+            </div>
+            <div class="screen-mock">
+              <div class="screen-bar">🔍 Heritage Lens AR</div>
+              <div class="screen-content"><span>ANALYZING STRUCTURE...<br/>Artifacts Detected: Ancient Mural, Sacred Text</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. DIGITAL ARCHIVE -->
+      <div class="section">
+        <div class="section-header">
+          <span class="icon">📚</span>
+          <h2>Digital Archive Module</h2>
+        </div>
+        <div class="section-body">
+          <p>The archive catalogs <strong>6 categories</strong> of cultural artifacts identified through thesis research:</p>
+          <table class="archive-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Examples</th>
+                <th>Count</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>🎨 Thangka Paintings</td><td>Wheel of Life, Guru Rinpoche, Avalokitesvara</td><td>40+</td></tr>
+              <tr><td>🗿 Sculptures</td><td>Bronze Buddha, Mahakala, Tara statues</td><td>35+</td></tr>
+              <tr><td>📜 Manuscripts</td><td>Kangyur, Prajnaparamita, Pecha texts</td><td>50+</td></tr>
+              <tr><td>🔔 Ritual Objects</td><td>Dorje, Bell, Singing Bowl, Butter Lamp</td><td>30+</td></tr>
+              <tr><td>🏮 Textiles</td><td>Brocade Tangkas, Monk Robes, Silk Banners</td><td>20+</td></tr>
+              <tr><td>🏛️ Architectural</td><td>Stupas, Prayer Wheels, Gate Carvings</td><td>25+</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 7. SYSTEM ARCHITECTURE -->
+      <div class="section">
+        <div class="section-header">
+          <span class="icon">🏗️</span>
+          <h2>System Architecture</h2>
+        </div>
+        <div class="section-body">
+          <div class="arch-diagram">
+            <div class="arch-row">
+              <div class="arch-box user">👤 User (Browser)</div>
+            </div>
+            <div class="arch-arr">↓</div>
+            <div class="arch-row">
+              <div class="arch-box frontend">⚛️ Next.js Frontend<br/>(React Components)</div>
+            </div>
+            <div class="arch-arr">↕ GraphQL Queries / Mutations</div>
+            <div class="arch-row">
+              <div class="arch-box backend">🔗 Apollo Server<br/>(GraphQL API)</div>
+            </div>
+            <div class="arch-arr">↓</div>
+            <div class="arch-row">
+              <div class="arch-box db">🍃 MongoDB<br/>(Monasteries, Archive, Bookings)</div>
+            </div>
+            <div class="divider" style="margin-top:3mm;"></div>
+            <p style="font-size:8.5pt; color:#555; margin-bottom:2mm; text-align:center; font-style:italic;">Frontend Modules</p>
+            <div class="arch-row" style="flex-wrap:wrap; gap:1.5mm; justify-content:center;">
+              <div class="arch-box module">🖼️ Gallery</div>
+              <div class="arch-box module">🗺️ Map</div>
+              <div class="arch-box module">🥽 360° VR</div>
+              <div class="arch-box module">🔍 Heritage Lens</div>
+              <div class="arch-box module">📚 Archive</div>
+              <div class="arch-box module">✈️ Travel</div>
+              <div class="arch-box module">📅 Calendar</div>
+              <div class="arch-box module">💬 Forum</div>
+            </div>
+            <p style="font-size:8pt; color:#555; margin-top:2mm; text-align:center; font-style:italic;">💾 IndexedDB (Offline Cache) — all modules</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. RESULTS -->
+      <div class="section">
+        <div class="section-header">
+          <span class="icon">📊</span>
+          <h2>Results &amp; Impact</h2>
+        </div>
+        <div class="section-body">
+          <div class="result-grid">
+            <div class="result-card">
+              <span class="num">200+</span>
+              <span class="label">Monasteries Cataloged</span>
+            </div>
+            <div class="result-card">
+              <span class="num">6</span>
+              <span class="label">Archive Categories</span>
+            </div>
+            <div class="result-card">
+              <span class="num">4</span>
+              <span class="label">Districts Covered</span>
+            </div>
+            <div class="result-card">
+              <span class="num">5+</span>
+              <span class="label">Buddhist Lineages</span>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <ul style="margin-top:2mm;">
+            <li>First platform integrating <strong>AR + VR + Digital Archive</strong> for Sikkim's monasteries</li>
+            <li>Offline-first design supports users in <strong>low-connectivity Himalayan regions</strong></li>
+            <li>Scalable GraphQL backend supports travel bookings, events &amp; community features</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 9. LIMITATIONS -->
+      <div class="section">
+        <div class="section-header">
+          <span class="icon">⚠️</span>
+          <h2>Limitations &amp; Future Scope</h2>
+        </div>
+        <div class="section-body">
+          <div class="limit-item"><div class="limit-bullet">!</div><p><strong>360° panoramic images</strong> for most monasteries are not yet captured; placeholder data is used in the current prototype.</p></div>
+          <div class="limit-item"><div class="limit-bullet">!</div><p><strong>Heritage Lens AR</strong> scan is currently simulated; real-world artifact recognition requires ML model integration.</p></div>
+          <div class="limit-item"><div class="limit-bullet">!</div><p>Backend data relies on <strong>seed data</strong>; a live data pipeline for real monastery records is needed.</p></div>
+          <div class="divider"></div>
+          <p><strong>Future Scope:</strong></p>
+          <ul>
+            <li>Integration of real ML-based artifact recognition (TensorFlow.js)</li>
+            <li>Multilingual support (Tibetan, Nepali, Hindi) via i18n module</li>
+            <li>Live drone footage integration for real-time 360° content</li>
+            <li>Mobile app (React Native) for on-site Heritage Lens use</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <div class="footer">
+    🕌 Monastery360 &nbsp;|&nbsp; Preserving Himalayan Buddhist Heritage Through Immersive Technology &nbsp;|&nbsp;
+    Next.js · GraphQL · MongoDB · A-Frame · Leaflet.js &nbsp;|&nbsp;
+    Contact: [your.email@institution.edu] &nbsp;|&nbsp; GitHub: github.com/[your-username]/monastery360
+  </div>
+
+</body>
+</html>
